@@ -51,7 +51,7 @@ cryptographic hash values.
 
 Clone the repository:
 
-    git clone YOUR_GITHUB_REPOSITORY_URL
+    git clone https://github.com/D-ESWAR/FileWatch.git
 
 Navigate into the project:
 
