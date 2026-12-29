@@ -99,7 +99,26 @@ This tool is designed only to monitor files in your
 own test folder or locations for which you have
 explicit authorization.
 
-## 10. Limitations
+### Chunk-Based File Reading
+
+FileWatch reads files in binary mode (`rb`) and processes them in chunks of 4096 bytes (4 KB) instead of loading the entire file into memory.
+
+**Why use chunks?**
+
+- Reduces memory usage when processing large files.
+- Allows files to be processed progressively.
+- Makes file hashing more memory-efficient.
+- SHA-256 maintains its internal hash state as each chunk is processed.
+
+**How it works:**
+
+1. Open the file in binary mode.
+2. Read 4096 bytes at a time.
+3. Pass each chunk to `sha256.update()`.
+4. Continue until no more data is available.
+5. Generate the final hash using `sha256.hexdigest()`.
+
+This approach produces the same SHA-256 hash as reading the complete file at once, while avoiding the need to load the entire file into memory.## 10. Limitations
 
 - The current version calculates hashes but does not
   maintain a trusted baseline automatically.
